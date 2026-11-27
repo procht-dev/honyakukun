@@ -1,0 +1,95 @@
+# ============================================================================
+# Project Honyakukun (.gitignore)
+# ============================================================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+.eggs/
+build/
+develop-eggs/
+eggs/
+sdist/
+wheels/
+pip-wheel-metadata/
+
+# --- .NET / C# / WPF / Visual Studio ---
+[Bb]in/
+[Oo]bj/
+.vs/
+TestResults/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.nupkg
+*.snupkg
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# --- C / C++ / MSVC / CMake (Native WASAPI Capture & Scratch Objects) ---
+*.obj
+*.o
+*.lib
+*.exp
+*.dll
+*.exe
+*.pdb
+*.ilk
+*.idb
+*.pch
+*.res
+*.tlog
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# --- Distribution & Release Bundles ---
+dist/
+
+# --- Local AI Models, Weights & Caches ---
+/models/
+*.gguf
+*.onnx
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+.huggingface/
+
+# --- Agent Tooling & Root Scratch Files ---
+.agents/
+/test.py
+
+# --- Environment, Logs, Temp, IDE & OS ---
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

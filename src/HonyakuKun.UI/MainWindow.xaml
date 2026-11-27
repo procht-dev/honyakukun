@@ -1,0 +1,87 @@
+<Window x:Class="HonyakuKun.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:controls="clr-namespace:HonyakuKun.UI.Controls"
+        xmlns:vm="clr-namespace:HonyakuKun.UI.ViewModels"
+        mc:Ignorable="d"
+        Title="HonyakuKun Overlay"
+        Height="220" Width="1000"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowActivated="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="Manual"
+        Left="200" Top="750">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisConverter"/>
+    </Window.Resources>
+
+    <Grid Visibility="{Binding IsOverlayVisible, Converter={StaticResource BoolToVisConverter}}">
+        <!-- Calibration Overlay Box (Visible only during Ctrl+Shift+O) -->
+        <Border x:Name="CalibrationBox"
+                BorderBrush="#00D2FF"
+                BorderThickness="2"
+                CornerRadius="12"
+                Background="#3300D2FF"
+                Visibility="{Binding IsCalibrationMode, Converter={StaticResource BoolToVisConverter}}"
+                MouseLeftButtonDown="OnCalibrationDrag">
+            <Grid>
+                <TextBlock Text="[CALIBRATION MODE] Drag anywhere to reposition overlay. Press Ctrl+Shift+O to lock."
+                           Foreground="#00D2FF"
+                           FontFamily="Segoe UI"
+                           FontWeight="Bold"
+                           FontSize="13"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Top"
+                           Margin="0,6,0,0"/>
+            </Grid>
+        </Border>
+
+        <!-- Main Subtitle Acrylic Container (Layer 4) -->
+        <Border HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                CornerRadius="10"
+                Background="#B80F1218"
+                Padding="20,12"
+                Opacity="{Binding SubtitleOpacity}">
+            <!-- Layer 3: Drop Shadow -->
+            <Border.Effect>
+                <DropShadowEffect Color="#000000"
+                                  BlurRadius="12"
+                                  Direction="270"
+                                  ShadowDepth="3"
+                                  Opacity="0.80"/>
+            </Border.Effect>
+
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <!-- Japanese Subtitle Text (Layer 1 & Layer 2) -->
+                <controls:OutlinedTextBlock Text="{Binding JapaneseText}"
+                                            Fill="#F0F2F5"
+                                            Stroke="#0A0A0A"
+                                            StrokeThickness="3.5"
+                                            FontSize="24"
+                                            FontWeight="Bold"
+                                            FontFamily="Yu Gothic UI, Meiryo, Segoe UI"
+                                            TextAlignment="Center"
+                                            HorizontalAlignment="Center"
+                                            Margin="0,0,0,4"/>
+
+                <!-- English Translation Text (Layer 1 & Layer 2) -->
+                <controls:OutlinedTextBlock Text="{Binding EnglishText}"
+                                            Fill="#FFF275"
+                                            Stroke="#0A0A0A"
+                                            StrokeThickness="3.5"
+                                            FontSize="22"
+                                            FontWeight="SemiBold"
+                                            FontFamily="Segoe UI, Arial"
+                                            TextAlignment="Center"
+                                            HorizontalAlignment="Center"
+                                            Margin="0,2,0,0"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
